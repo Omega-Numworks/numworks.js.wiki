@@ -13,7 +13,7 @@ var calculator = new Numworks();
 
 navigator.usb.addEventListener("disconnect", function(e) {
   calculator.onUnexpectedDisconnect(e, function() {
-    // Do stuff when the calculator is disconnected.
+    // Do stuff when the calculator gets disconnected.
   });
 });
 
@@ -31,7 +31,7 @@ var calculator = new Numworks();
 
 navigator.usb.addEventListener("disconnect", function(e) {
   calculator.onUnexpectedDisconnect(e, function() {
-    // Do stuff when the calculator is disconnected.
+    // Do stuff when the calculator gets disconnected.
   });
 });
 
@@ -53,7 +53,7 @@ var calculator = new Numworks();
 
 navigator.usb.addEventListener("disconnect", function(e) {
   calculator.onUnexpectedDisconnect(e, function() {
-    // Do stuff when the calculator is disconnected.
+    // Do stuff when the calculator gets disconnected.
   });
 });
 
