@@ -124,4 +124,4 @@ await calculator.installStorage(records, function() {
 
 ### Flashing an update
 
-The methods `flashInternal` and `flashExternal` can be used to flash an update. They write respectively to the internal and the external flash. Not that the external flash is not available on a N0100.
+The methods `flashInternal` and `flashExternal` can be used to flash an update. They write to the internal and the external flash, respectively. Not that the external flash is not available on a N0100.
