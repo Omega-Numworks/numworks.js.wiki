@@ -99,7 +99,7 @@ The function `getModel` can be used to determine the model of the connected calc
   },
   // The version of Epsilon installed on the calculator.
   "version": "13.0.0",
-  // The ID of the commit of the OS
+  // The system's commit ID
   "commit": " 651abf9",
   "storage": {
     // Address of the script storage
