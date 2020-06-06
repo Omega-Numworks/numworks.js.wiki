@@ -2,7 +2,7 @@ Numworks.js is very simple and intuitive to use.
 
 ## Connecting to the calculator
 
-There are two ways to connect to the calculator, either by using WebUSB's auto detect feature or by manual connection.
+There are two ways to connect to the calculator, either by using WebUSB's auto-detect feature or by manual connection.
 
 ### Auto detection
 
@@ -13,7 +13,7 @@ calculator.autoConnect(function() {
 });
 ```
 
-`autoConnect` will try to detect a Numworks calculator every seconds. You can use `stopAutoConnect` to make the loop stop.
+`autoConnect` will try to detect a Numworks calculator every second. You can use `stopAutoConnect` to make the loop stop.
 
 ### Manual connection
 
@@ -60,18 +60,45 @@ The function `getModel` can be used to determine the model of the connected Numw
 
 ```js
 {
-  "magik": true, // Wether or not the software is valid, based on a magic number. If false, the rest of the structure is absent.
-  "oldplatform": false, // Wether or not the software is considered as old (< Epsilon 11). This is primarely used by the parser itself to know where to read data.
-  "omega": { // This part of the data is related to the Omega fork of Epsilon.
-    "installed": true // Wether or not Omega is installed on the Numworks. If false, the rest of the Omega structure is absent
-    "version": "1.19.2", // The version of Omega detected on the calculator.
-    "user": "M4x1m3" // Username written in the system. "" if none.
+  // Wether or not the software is valid, based on a magic number. If false, the rest of the structure is absent.
+  "magik": true,
+  // Wether or not the software is considered as old (< Epsilon 11).
+  // This is primarely used by the parser itself to know where to read data.
+  "oldplatform": false,
+  // This part of the data is related to the Omega fork of Epsilon.
+  "omega": {
+    // Wether or not Omega is installed on the Numworks. If false, the rest of the Omega structure is absent
+    "installed": true
+    // The version of Omega detected on the calculator.
+    "version": "1.19.2",
+    // Username written in the system. "" if none.
+    "user": "M4x1m3"
   },
-  "version": "13.0.0", // The version of Epsilon installed on the calculator.
-  "commit": " 651abf9", // The ID of the commit of the OS
+  // The version of Epsilon installed on the calculator.
+  "version": "13.0.0",
+  // The ID of the commit of the OS
+  "commit": " 651abf9",
   "storage": {
-    "address": 165467, // Address of the script storage
-    "size": 65535 // Size of the script storage
+    // Address of the script storage
+    "address": 165467,
+    // Size of the script storage
+    "size": 65535
   }
 }
 ```
+
+### Reading and writing to the script store
+
+The script store can be read using `backupStorage` and can be written to using `installStorage`.
+Here is an example of adding a script in the storage
+```js
+var storage = await calculator.backupStorage();
+records.push({"name": "test", "type":"py", "autoImport": true, "code": "print('Hello World!')\n"});
+await calculator.installStorage(records, function() {
+  // Do stuff after writing to the storage is done
+});
+```
+
+### Flashing an update
+
+The methods `flashInternal` and `flashExternal` can be used to flash an update. They write respectively to the internal and the external flash. Not that the external flash is not available on a N0100.
