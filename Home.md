@@ -1,6 +1,6 @@
 # Getting started with Numworks.js
 
-Numworks.js is very simple and intuitive to use.
+Numworks.js is simple and intuitive to use.
 
 ## Connecting to the calculator
 
@@ -13,7 +13,7 @@ var calculator = new Numworks();
 
 navigator.usb.addEventListener("disconnect", function(e) {
   calculator.onUnexpectedDisconnect(e, function() {
-    // Do stuff when the claculator is disconnected.
+    // Do stuff when the calculator is disconnected.
   });
 });
 
@@ -22,7 +22,7 @@ calculator.autoConnect(function() {
 });
 ```
 
-`autoConnect` will try to detect a Numworks calculator every second. You can use `stopAutoConnect` to make the loop stop.
+`autoConnect` will try to detect a NumWorks calculator once a second. You can use `stopAutoConnect` to make the loop stop.
 
 ### Manual connection
 
@@ -31,7 +31,7 @@ var calculator = new Numworks();
 
 navigator.usb.addEventListener("disconnect", function(e) {
   calculator.onUnexpectedDisconnect(e, function() {
-    // Do stuff when the claculator is disconnected.
+    // Do stuff when the calculator is disconnected.
   });
 });
 
@@ -53,7 +53,7 @@ var calculator = new Numworks();
 
 navigator.usb.addEventListener("disconnect", function(e) {
   calculator.onUnexpectedDisconnect(e, function() {
-    // Do stuff when the claculator is disconnected.
+    // Do stuff when the calculator is disconnected.
   });
 });
 
@@ -71,15 +71,15 @@ function someEventHandler(e) {
 
 ## Accessing data from the calculator.
 
-Now that we are connected to the Numworks calculator, we can do stuff with it (YAY!)
+Now that we are connected to the NumWorks calculator, we can do stuff with it (YAY!)
 
 ### Determining the model
 
-The function `getModel` can be used to determine the model of the connected Numworks. It either returns `0100` or `0110`.
+The function `getModel` can be used to determine the model of the connected NumWorks. It either returns `0100` or `0110`.
 
 ### Getting information about the software
 
-`getPlatformInfo` can be used to get information about the software installed on the Numworks. It returns an object, formatted as follows :
+`getPlatformInfo` can be used to get information about the software installed on the NumWorks. It returns an object, formatted as follows :
 
 ```js
 {
