@@ -8,6 +8,13 @@ There are two ways to connect to the calculator, either by using WebUSB's auto-d
 
 ```js
 var calculator = new Numworks();
+
+navigator.usb.addEventListener("disconnect", function(e) {
+  calculator.onUnexpectedDisconnect(e, function() {
+    // Do stuff when the claculator is disconnected.
+  });
+});
+
 calculator.autoConnect(function() {
   // Do stuff...
 });
@@ -19,6 +26,13 @@ calculator.autoConnect(function() {
 
 ```js
 var calculator = new Numworks();
+
+navigator.usb.addEventListener("disconnect", function(e) {
+  calculator.onUnexpectedDisconnect(e, function() {
+    // Do stuff when the claculator is disconnected.
+  });
+});
+
 calculator.detect(function() {
   // Do stuff...
 }, function(error) {
@@ -34,6 +48,13 @@ Both methods can be combined, making life easier for the user.
 
 ```js
 var calculator = new Numworks();
+
+navigator.usb.addEventListener("disconnect", function(e) {
+  calculator.onUnexpectedDisconnect(e, function() {
+    // Do stuff when the claculator is disconnected.
+  });
+});
+
 calculator.autoConnect();
 
 function someEventHandler(e) {
