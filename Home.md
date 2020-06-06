@@ -83,14 +83,14 @@ The function `getModel` can be used to determine the model of the connected calc
 
 ```js
 {
-  // Wether or not the software is valid, based on a magic number. If false, the rest of the structure is absent.
+  // Whether or not the software is valid, based on a magic number. If false, the rest of the structure is absent.
   "magik": true,
-  // Wether or not the software is considered as old (< Epsilon 11).
+  // Whether or not the software is considered as old (< Epsilon 11).
   // This is primarely used by the parser itself to know where to read data.
   "oldplatform": false,
   // This part of the data is related to the Omega fork of Epsilon.
   "omega": {
-    // Wether or not Omega is installed on the Numworks. If false, the rest of the Omega structure is absent
+    // Whether or not Omega is installed on the Numworks. If false, the rest of the Omega structure is absent
     "installed": true
     // The version of Omega detected on the calculator.
     "version": "1.19.2",
