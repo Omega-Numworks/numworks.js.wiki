@@ -75,11 +75,11 @@ Now that we are connected to the NumWorks calculator, we can do stuff with it (Y
 
 ### Determining the model
 
-The function `getModel` can be used to determine the model of the connected NumWorks. It either returns `0100` or `0110`.
+The function `getModel` can be used to determine the model of the connected calculator. It either returns `0100` or `0110`.
 
 ### Getting information about the software
 
-`getPlatformInfo` can be used to get information about the software installed on the NumWorks. It returns an object, formatted as follows :
+`getPlatformInfo` can be used to get information about the software installed on the calculator. It returns an object, formatted as follows :
 
 ```js
 {
