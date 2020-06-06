@@ -61,7 +61,7 @@ calculator.autoConnect();
 
 function someEventHandler(e) {
   calculator.detect(function() {
-    calculator.stopAutoConnect();   // We are connected, stop auto connect.
+    calculator.stopAutoConnect();   // It's connected, so autoConnect should stop.
     // Do stuff...
   }, function(error) {
     // Handle errors.
