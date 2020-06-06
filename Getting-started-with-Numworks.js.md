@@ -42,7 +42,7 @@ calculator.detect(function() {
 
 This code should be called in an event handler, such as a click handler.
 
-### Combining both method
+### Combining both methods
 
 Both methods can be combined, making life easier for the user.
 
